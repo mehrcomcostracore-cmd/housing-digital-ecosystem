@@ -1,0 +1,90 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>معماری اکوسیستم دیجیتال بانک مسکن</title><style>body{margin:0;background:#f3f5f8;color:#22354b;font:16px/1.95 Tahoma,Arial,sans-serif}main{max-width:1100px;margin:auto;padding:28px}header,section{background:white;border:1px solid #dce3eb;border-radius:16px;padding:24px;margin:18px 0}header{background:#22354b;color:white}h1{font-size:30px}h2{border-bottom:2px solid #df994f;padding-bottom:8px}h3{color:#246347}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #dce3eb;padding:10px;text-align:right}th{background:#e5ebf3}tr:nth-child(even){background:#f8fafc}.layer{padding:16px;text-align:center;border-radius:10px;background:#e5ebf3;margin:8px 0}.dark{background:#22354b;color:white}.green{background:#e0eee7;color:#245d47}.orange{background:#fae8d6;color:#99521d}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.arrow{text-align:center}nav a{display:inline-block;margin:5px;color:#245d47}input[type=range]{width:100%;accent-color:#438b70}button,select{font:inherit;padding:8px 15px;border:1px solid #aab8c5;border-radius:8px;background:white;color:#22354b;cursor:pointer}.metric{font-size:28px;font-weight:bold}.bar{height:24px;background:#dce1e6;border-radius:8px;overflow:hidden}.bar div{height:100%;background:#438b70}.step{border:1px solid #dce3eb;padding:10px;margin:8px;border-radius:8px}.muted{color:#617286;font-size:13px}.timeline{display:grid;grid-template-columns:180px 1fr;gap:8px;align-items:center}.track{background:#eef1f5;height:22px;position:relative;border-radius:4px}.task{position:absolute;height:100%;background:#438b70;border-radius:4px}@media(max-width:600px){main{padding:8px}section{padding:12px}.grid{grid-template-columns:1fr}table{font-size:12px}}@media print{body{background:white}section{break-inside:avoid}nav,button{display:none}}</style><main><header><small>سند مدیریتی تعاملی | مدل پیشنهادی</small><h1>معماری اکوسیستم دیجیتال بانک مسکن</h1><p>Digital Business Architecture & Target Operating Model</p><p>تفکیک مأموریت نئوبانک، SCF، بازارگاه، فین‌تک و زیرساخت مشترک بانکی</p></header><nav id="nav"></nav><div id="content"></div><footer class="muted">مبنای تحلیل: طرح پیشنهادی نئوبانک مسکن V8، به‌ویژه صفحات ۳ تا ۱۱، ۱۳، ۱۶، ۱۸ تا ۲۰؛ و معماری مفهومی پیشنهادی در گفت‌وگو. این سند ساختار مصوب یا مطالعه امکان‌سنجی نیست. محصولات مالی منوط به مجوز و ارزیابی ریسک هستند.</footer></main><script>
+const sections=[];function table(rows){return '<table><thead><tr>'+rows[0].map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.slice(1).map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}function add(t,b){sections.push([t,b])}function pairs(s){return table([['حوزه','شرح'],...s.split('\n').map(x=>x.split('|'))])}function layer(t,d,c=''){return `<div class="layer ${c}"><b>${t}</b><br>${d}</div>`}const arrow='<div class="arrow">↕</div>';
+add('۱. معماری کلان',layer('بانک مسکن','حاکمیت، منابع، اعتبار، ریسک و سیاست‌گذاری','dark')+arrow+layer('راهبری اکوسیستم دیجیتال و فین‌تک گروه','راهبرد، سرمایه‌گذاری، سبد کسب‌وکار و مشارکت')+arrow+layer('نئوبانک مسکن','تجربه مشتری؛ خرد، اصناف و شرکتی','orange')+arrow+'<div class="grid">'+layer('SCF','موتور تأمین مالی زنجیره','green')+layer('بازارگاه','تجارت و شبکه تأمین‌کنندگان','green')+layer('فین‌تک','PropTech / LendingTech / InsurTech / WealthTech','green')+'</div>'+arrow+layer('بانکداری باز','API Gateway · ESB · Identity · Data · Security')+arrow+layer('سامانه‌های متمرکز','Core Banking · Credit · GL · Payment','dark')+'<p>تفکیک منطقی لایه‌ها الزاماً به معنای سلسله‌مراتب سازمانی یا تأسیس شرکت مستقل نیست.</p>');
+add('۲. بانک مسکن','<p>مالک ظرفیت مالی، خدمات بانکی و حاکمیت ریسک؛ مرجع اعتماد و اعتبار اکوسیستم.</p>'+pairs(`راهبرد|تعیین جهت‌گیری اقتصاد مسکن و ساختمان
+تجهیز منابع|جذب سپرده و مدیریت منابع
+تخصیص منابع|سیاست‌های تسهیلاتی و اعتباری
+محصولات|تسهیلات خرید، ساخت، جعاله، حساب تخصصی، ضمانت‌نامه، حساب امانی و پرداخت مشروط مجاز
+ریسک و تطبیق|اعتباری، نقدینگی، عملیاتی، AML و حفاظت مشتری
+داده و نظارت|ضوابط دسترسی، قیمت‌گذاری و کنترل عملکرد` )+'<p>شاخص‌ها: CASA، خالص منابع جدید، درآمد کارمزدی، پرتفوی اعتباری، هزینه خدمت، بازده متناسب با ریسک و ارزش طول عمر مشتری. تصمیم اعتباری و ثبت رسمی بانکی در صلاحیت بانک یا مرجع مجاز است.</p>');
+add('۳. راهبری اکوسیستم','<p>معمار و توسعه‌دهنده سبد کسب‌وکار؛ نه اپراتور همه محصولات.</p>'+pairs(`راهبرد|نقشه راه تحول دیجیتال و اولویت‌بندی سبد
+توسعه کسب‌وکار|کشف فرصت، اعتبارسنجی و تجاری‌سازی
+سرمایه‌گذاری|ارزیابی، مشارکت و تملک هدفمند
+معماری کسب‌وکار|تفکیک مالکیت محصول و مدل درآمدی
+مشارکت|مدیریت روابط با شرکت‌های فناور و نهادهای مالی
+عملکرد|سودآوری، رشد، هم‌افزایی و بهره‌وری سرمایه`)+table([['روش','کاربرد'],['Build','ساخت قابلیت راهبردی مانند تجربه مشتری'],['Buy','خرید فناوری اثبات‌شده مانند موتور SCF'],['Partner','مشارکت با متخصص کارشناسی ساختمان'],['Invest','سرمایه‌گذاری در PropTech یا لیزینگ دیجیتال']])+'<p>شاخص‌ها: Portfolio ROI، Digital Revenue، Time to Market، نرخ تبدیل مشارکت، هم‌افزایی و بهره‌وری سرمایه.</p>');
+add('۴. نئوبانک مسکن','<p>مالک تجربه بانکداری دیجیتال و کانال دسترسی به اکوسیستم.</p><h3>خرد</h3>'+pairs(`خرید|پس‌انداز هدفمند، محاسبه توان خرید، کارشناسی و پیگیری تسهیلات
+معامله|حساب امانی مجاز و پرداخت امن
+سکونت|اجاره، بیمه، تعمیرات و بازسازی
+سرمایه‌گذاری|دسترسی به صندوق‌های ملکی و ابزارهای مجاز` )+'<h3>اصناف</h3>'+pairs(`بانکداری تجاری|حساب، دریافت، پذیرندگی و تسویه
+مدیریت مالی|صورتحساب، تطبیق دریافت و مطالبات
+اعتبار|سرمایه در گردش و اتصال SCF
+فروش|بازارگاه، بیمه و حسابداری با شرکا` )+'<h3>شرکتی</h3>'+pairs(`Cash Management|مدیریت نقدینگی و وجوه
+Project Banking|حساب و گردش مالی پروژه
+Corporate Payment|پرداخت گروهی و چندسطحی
+Contract-linked Payment|پرداخت مرتبط با قرارداد و پیشرفت
+Credit & Guarantee|درخواست و پیگیری اعتبار و ضمانت‌نامه
+SCF / ERP|اتصال به تأمین مالی زنجیره و سامانه‌های شرکتی` )+'<p>مدل اقتصادی: قرارداد توسعه و بهره‌برداری، کارمزد مجاز، سهم خدمات مکمل و ارزش جذب منابع. شاخص‌ها: MAU، CAC، فعال‌سازی، ماندگاری، متوسط مانده، خالص منابع، Cross-sell، تبدیل دیجیتال و NPS.</p>');
+add('۵. پلتفرم SCF','<p>تأمین مالی جریان مبادلات اقتصادی زنجیره، از تولیدکنندگان مواد اولیه تا سازندگان و بهره‌برداران.</p>'+['مواد اولیه','تولید مصالح و تجهیزات','توزیع‌کنندگان','پیمانکاران','سازندگان','خریداران'].map(x=>layer(x,'','green')).join(arrow)+pairs(`Receivables Finance|تأمین مالی مطالبات
+Invoice Financing|تأمین مالی صورتحساب
+Reverse Factoring|تأمین مالی تأمین‌کننده بر مبنای اعتبار خریدار
+Purchase Order Finance|تأمین مالی سفارش خرید
+Distributor Finance|سرمایه در گردش شبکه توزیع
+Inventory Finance|تأمین مالی موجودی
+Payables Finance|پرداختنی‌های مدت‌دار
+GAM|اوراق گام در چارچوب ضوابط
+Contract-based Finance|تأمین مالی مبتنی بر قرارداد` )+'<h3>قابلیت‌های پلتفرم</h3><p>مدیریت زنجیره و شرکت محوری، پذیرش تأمین‌کننده، صورتحساب، سفارش، اتصال اعتبارسنجی، راهبری تأمین مالی، حدود اعتباری، تسویه، پایش ریسک، ERP و تحلیل عملکرد.</p><h3>شبیه‌ساز تعاملی خرید مصالح</h3><label>ارزش صورتحساب (میلیارد تومان): <b id="av"></b></label><input id="amount" type="range" min="1" max="100" value="43"><label>نسبت تأمین مالی: <b id="pv"></b></label><input id="percent" type="range" min="20" max="100" step="5" value="70"><label>سررسید: <select id="days"><option>30</option><option>90</option><option selected>180</option></select> روز</label><div class="grid"><div class="layer green">مبلغ تأمین مالی<div class="metric" id="fin"></div></div><div class="layer">سهم تأمین‌نشده<div class="metric" id="rest"></div></div></div><div class="bar"><div id="fill"></div></div><p id="explain"></p><p class="muted">مثال فرضی؛ بدون سود، کارمزد و تضامین.</p><p>ارزش: کاهش فشار نقدینگی سازنده، تسریع وصول فروشنده و توسعه پرتفوی بانک. شاخص‌ها: حجم تأمین مالی، زنجیره و شرکت محوری فعال، پوشش تأمین‌کننده، زمان تأمین، نکول، گردش پرتفوی و درآمد.</p>');
+add('۶. بازارگاه تخصصی مسکن',pairs(`املاک|خرید، فروش، اجاره و خدمات معامله
+مصالح و تجهیزات|تدارکات پروژه و خرید مصالح
+خدمات مهندسی|کارشناسی، طراحی و نظارت
+بازسازی|تعمیرات، تجهیز و دکوراسیون` )+'<p>قابلیت‌ها: پذیرش و رتبه‌بندی فروشنده، کاتالوگ، RFQ، سفارش، قرارداد، تحویل، صورتحساب، پرداخت، اتصال SCF و حساب امانی مجاز، رسیدگی اختلافات.</p><p>درآمد: کمیسیون، اشتراک، معرفی مشتری، خدمات ویژه، تبلیغات، خدمات داده مجاز و خدمات سازمانی. شاخص‌ها: GMV، Take Rate، فروشنده فعال، خرید مجدد، تبدیل سفارش، تکمیل سفارش و Financed GMV.</p>');
+add('۷. فین‌تک و خدمات ارزش افزوده',pairs(`PropTech|کارشناسی سلامت ملک، AVM، شناسنامه دیجیتال، مدیریت ملک و اجاره، تحلیل بازار و ساختمان
+LendingTech|Embedded Lending، اعتبار بازسازی، خرید تجهیزات، لیزینگ دیجیتال، BNPL، فناوری تسهیلات مسکن و اعتبارسنجی مکمل
+InsurTech|بیمه ملک، پروژه، مسئولیت، مهندسی، بیمه تعبیه‌شده و خسارت دیجیتال
+WealthTech|صندوق ملکی، سرمایه‌گذاری خرد مجاز، مدیریت دارایی، تأمین مالی جمعی و تحلیل سرمایه‌گذاری
+PayTech|حساب امانی، پرداخت مشروط، مرحله‌ای، تسهیم، اجاره و تطبیق تراکنش
+LegalTech|اصالت سند، بررسی حقوقی، قرارداد دیجیتال، پایش تعهدات و مستندات` )+'<h3>چرخه عمر ملک</h3>'+['کشف و انتخاب: ارزش‌گذاری و کارشناسی','معامله: بررسی حقوقی، پرداخت و اعتبار','ساخت: SCF و خدمات مهندسی','بازسازی: اعتبار و پیمانکار','بهره‌برداری: بیمه، نگهداری و انرژی','سرمایه‌گذاری و فروش: مدیریت دارایی'].map(x=>layer(x,'','green')).join(arrow)+'<h3>اولویت کیفی پیشنهادی</h3>'+[['LendingTech',5],['PropTech',5],['PayTech',5],['WealthTech',4],['LegalTech',4],['InsurTech',3]].map(([n,v])=>`<div>${n} — ${v}/5</div><div class="bar"><div style="width:${v*20}%"></div></div>`).join('')+'<p class="muted">امتیازها کارشناسی و غیرمبتنی بر مطالعه کمی بازار هستند.</p>');
+add('۸. بانکداری باز و زیرساخت مشترک',layer('نئوبانک | SCF | بازارگاه | شرکا','مصرف‌کنندگان سرویس','green')+arrow+layer('API Gateway & Management','انتشار، دسترسی و پایش','dark')+arrow+layer('Identity · Consent · Security · Data','مدیریت شریک، اندازه‌گیری مصرف و صورتحساب')+arrow+layer('ESB / Integration','استانداردسازی و هماهنگی سرویس')+arrow+layer('Core Banking','سامانه‌های بانک','dark')+pairs(`Developer Portal / Sandbox|مستندات و محیط آزمون
+IAM / Consent|هویت، دسترسی و رضایت مشتری
+API Catalog / Billing|کاتالوگ و هزینه مصرف
+SLA / Security|پایش سطح خدمت و امنیت
+Data Platform|داده و تحلیل مجاز
+Open Banking|دسترسی استاندارد به داده و خدمات بانکی
+BaaS|تعبیه قابلیت بانکی در محصول شریک` )+'<p>APIهای نمونه: هویت، حساب، پرداخت، اعتبار، ضمانت‌نامه، تسهیلات، وثیقه، SCF و حساب امانی مجاز. شاخص‌ها: دسترس‌پذیری، موفقیت، تأخیر، شرکای فعال، زمان اتصال، استفاده مجدد، درآمد و هزینه یکپارچه‌سازی.</p>');
+add('۹. سامانه‌های متمرکز بانکی',pairs(`Core Banking / GL|حساب، سپرده و ثبت رسمی مالی
+Credit / LOS / LMS|پرونده اعتباری، تخصیص و مدیریت تسهیلات
+Payment / Treasury|پرداخت و نقدینگی
+Collateral / Guarantee|وثایق و ضمانت‌نامه
+AML / Fraud|کنترل پول‌شویی و تقلب
+Regulatory Reporting / DWH|گزارشگری و انبار داده
+BCP / DR|تداوم کسب‌وکار و بازیابی بحران` )+'<p>اصول: مرجع معتبر داده، تفکیک مسئولیت، امنیت از طراحی، حسابرسی‌پذیری، استفاده مجدد، انطباق، تاب‌آوری و حاکمیت داده. دفتر عملیاتی SCF جایگزین دفتر رسمی بانک نیست.</p>');
+add('۱۰. سناریوهای عملیاتی تعاملی','<div id="buttons"></div><h3 id="st"></h3><div id="steps"></div><div class="layer green" id="result"></div>');
+add('۱۱. ماتریس مسئولیت‌ها', '<p>A: پاسخ‌گو؛ R: مجری؛ C: مشاور؛ I: مطلع</p>'+table([['فعالیت','بانک','راهبری','نئوبانک','SCF','بازارگاه','فین‌تک','بانکداری باز'],...`راهبرد بانکی|A/R|C|I|I|I|I|I
+راهبرد دیجیتال|A|R|C|C|C|C|C
+مدیریت سبد|C|A/R|I|I|I|C|I
+تجربه مشتری|C|C|A/R|C|C|C|C
+محصول SCF|C|C|C|A/R|C|C|C
+تصمیم اعتباری|A/R|I|C|C|I|I|I
+بازارگاه|I|C|C|C|A/R|C|C
+محصول فین‌تکی|C|C|C|C|C|A/R|C
+سرمایه‌گذاری|C|A/R|C|C|C|R|I
+حاکمیت سرویس|A|C|C|C|C|C|R
+راهبری API|C|C|C|C|C|C|A/R
+جذب منابع|A|C|R|C|I|I|C
+توسعه زنجیره|C|C|C|A/R|R|C|C
+ثبت رسمی|A/R|I|I|I|I|I|C`.split('\n').map(x=>x.split('|'))]));
+add('۱۲. مدل اقتصادی اکوسیستم',pairs(`بانک|درآمد بانکی، منابع و پرتفوی
+راهبری|بازده سرمایه‌گذاری و سود شرکت‌ها
+نئوبانک|قرارداد خدمت، جذب منابع و سهم درآمد
+SCF|درآمد خدمات تخصصی و کارمزد مجاز
+بازارگاه|کمیسیون و اشتراک
+فین‌تک|فروش خدمت و مشارکت
+بانکداری باز|تعرفه و کاهش هزینه
+زیرساخت بانکی|بهره‌وری و کاهش ریسک` )+'<div class="grid"><div class="layer">GMV<div class="metric">۱۰ میلیارد تومان</div></div><div class="layer green">حجم SCF<div class="metric">۸ میلیارد تومان</div></div></div><div class="bar"><div style="width:80%"></div></div><p>این دو شاخص قابل جمع به عنوان درآمد گروه نیستند. ارزش منتسب به کانال، درآمد مالک محصول و درآمد بانکی باید تفکیک شوند.</p>');
+add('۱۳. جایگاه VAS',table([['دسته','مصادیق','متولی پیشنهادی'],['Banking VAS','مدیریت مالی، توان خرید، هشدار اقساط','نئوبانک'],['Financial VAS','حساب امانی، اعتبار بازسازی، پرداخت مشروط','بانک و فین‌تک'],['Non-financial VAS','کارشناسی، بررسی حقوقی، بازسازی','PropTech، LegalTech و بازارگاه']])+'<p>خدمات مکمل در صورت اثبات تقاضا و مدل اقتصادی می‌توانند به خط کسب‌وکار مستقل تبدیل شوند.</p>');
+add('۱۴. نقشه راه ۲۴ ماهه','<p class="muted">زمان‌بندی مفهومی از تصویب برنامه؛ بدون برآورد قطعی منابع و وابستگی‌ها.</p><div class="timeline"><b>جریان کاری</b><div style="display:flex;justify-content:space-between" dir="ltr"><span>۰</span><span>۶</span><span>۱۲</span><span>۱۸</span><span>۲۴ ماه</span></div>'+[['حاکمیت',0,3],['بانکداری باز',0,12],['نئوبانک خرد',0,6],['پایلوت SCF',2,8],['بازارگاه',3,12],['شرکتی و اصناف',6,14],['فین‌تک',4,18],['مقیاس‌پذیری',12,24]].map(([n,s,e])=>`<div>${n}</div><div class="track" dir="ltr"><div class="task" style="left:${s/24*100}%;width:${(e-s)/24*100}%"></div></div>`).join('')+'</div>');
+add('۱۵. جمع‌بندی راهبردی',pairs(`Digital Banking|نئوبانک و تحول تجربه مشتری
+Digital Financing|SCF و راهکارهای نوین تأمین مالی
+Digital Ecosystem & FinTech|بازارگاه، خدمات ارزش افزوده و کسب‌وکارهای جدید` )+'<p><b>نئوبانک، بانک مسکن را دیجیتال‌تر می‌کند؛ اما اکوسیستم دیجیتال، قلمرو کسب‌وکار بانک مسکن را توسعه می‌دهد.</b></p><p>سه جریان باید تحت راهبری واحد و با زیرساخت مشترک توسعه یابند. تعیین مالکیت، مجوزها، مدل درآمدی و مسئولیت نهایی نیازمند تصویب مراجع ذی‌صلاح است.</p>');
+document.getElementById('content').innerHTML=sections.map(([t,b],i)=>`<section id="s${i}"><h2>${t}</h2>${b}</section>`).join('');document.getElementById('nav').innerHTML=sections.map(([t],i)=>`<a href="#s${i}">${t}</a>`).join('')+'<button onclick="print()">چاپ / PDF</button>';const $=id=>document.getElementById(id);const fmt=n=>n.toLocaleString('fa-IR',{maximumFractionDigits:2});function update(){let a=+$('amount').value,p=+$('percent').value,d=$('days').value;$('av').textContent=fmt(a);$('pv').textContent=fmt(p)+'٪';$('fin').textContent=fmt(a*p/100);$('rest').textContent=fmt(a*(100-p)/100);$('fill').style.width=p+'%';$('explain').textContent=`پس از تأیید صورتحساب و تصمیم اعتباری بانک، ${fmt(a*p/100)} میلیارد تومان با سررسید فرضی ${fmt(+d)} روز تأمین مالی می‌شود.`}['amount','percent','days'].forEach(id=>$(id).addEventListener('input',update));update();const scenarios=[['خرید مسکن',['نئوبانک: محاسبه توان خرید','بازارگاه: انتخاب ملک','PropTech: کارشناسی و ارزش‌گذاری','LegalTech: بررسی حقوقی','بانکداری باز: تبادل اطلاعات','بانک: تصمیم اعتباری و حساب امانی مجاز','نئوبانک: پیگیری معامله و اقساط'],'جذب منابع، کاهش اصطکاک معامله و ماندگاری مشتری'],['بازسازی',['نئوبانک: ثبت نیاز','بازارگاه: انتخاب پیمانکار و مصالح','PropTech: ارزیابی و برآورد','LendingTech: درخواست اعتبار','بانک: تصمیم اعتباری','PayTech: پرداخت مرحله‌ای','نئوبانک: پیگیری و بازپرداخت'],'توسعه تسهیلات خرد و درآمد بازارگاه'],['ساخت پروژه',['نئوبانک شرکتی: حساب پروژه','بازارگاه: سفارش مصالح','SCF: بررسی اسناد و درخواست','بانک: تخصیص ابزار مالی مجاز','SCF: مدیریت مطالبات و تسویه','سامانه متمرکز: ثبت رسمی','نئوبانک: نمایش نقدینگی و سررسید'],'جذب گردش مالی و توسعه پرتفوی SCF']];function show(i){let [t,s,r]=scenarios[i];$('st').textContent=t;$('steps').innerHTML=s.map((x,j)=>`<div class="step">${fmt(j+1)}. ${x}</div>`).join('<div class="arrow">↓</div>');$('result').textContent=r;$('buttons').querySelectorAll('button').forEach((b,j)=>{b.style.background=i===j?'#e0eee7':'white';b.setAttribute('aria-pressed',i===j)})}$('buttons').innerHTML=scenarios.map(([t],i)=>`<button onclick="show(${i})">${t}</button>`).join(' ');show(0);
+</script></html>
